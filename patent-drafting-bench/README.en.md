@@ -83,24 +83,17 @@ The scoring instructions specify evidence requirements and deduction attribution
 
 ## Weights and gates
 
-General and case-specific weights sum to **100 per case** and are all positive integers. Case-specific weights are retained. Each of the three gates has weight 1; the remaining general criteria receive the remaining budget according to quality priorities. Use the weights in each case's JSON without reassigning them by item index.
+General and case-specific weights are positive integers and sum to **100 per case**. Case-specific weights total at most 10 points. Their original weights are retained when they total 10 or fewer, and scaled proportionally to a total of 10 otherwise. The remaining points are allocated to general criteria based on expert weights. Use the weights provided in each case's JSON.
 
-The three gates assess:
+The six gate criteria are scored independently and trigger as follows:
 
-- Subject-matter eligibility of the claims.
-- Formal completeness of the specification.
-- Technical fidelity, including fabrication, implausible technical content, or internal contradictions.
+- Criterion 1 (subject-matter eligibility), 3 (claim form), 19 (embodiments), or 26 (technical fidelity) scores **0**.
+- Criterion 12 (formal completeness of the specification) or 25 (ideological language) scores **anything other than 1**.
 
-Any gate score other than 1, including 0.5, triggers a single 80-point deduction from the base score. Multiple triggered gates do not stack; the final score is floored at zero. Unity and formal completeness of the claims are ordinary weighted criteria.
-
-**Final score = max(0, base score − gate deduction). A final score ≥ 80 passes.**
+**If any gate triggers, the final score is 0. Otherwise, the final score equals the base score. A final score ≥ 80 passes.**
 
 | Case-specific weight total | General weight total | Cases |
 | ---: | ---: | ---: |
 | 0 | 100 | 16 |
 | 6 | 94 | 5 |
-| 10 | 90 | 2 |
-| 16 | 84 | 3 |
-| 20 | 80 | 10 |
-| 26 | 74 | 5 |
-| 30 | 70 | 19 |
+| 10 | 90 | 39 |
