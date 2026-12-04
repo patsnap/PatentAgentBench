@@ -78,7 +78,7 @@ CN：中国；US：美国；EP：欧洲专利局；EU：欧盟；WO：PCT 国际
 | `<子集目录>/data/test.jsonl` | 测试样本及参考标注 |
 | `design-fto-bench/asset/` | 80 张查询图像（PNG） |
 | `patent-drafting-bench/asset/` | 60 份技术交底书（DOCX） |
-| `oar-bench/assets/` | 40 份审查意见通知书（PDF） |
+| `oar-bench/asset/` | 40 份审查意见通知书（PDF） |
 
 各子集的任务说明、数据格式与读取方式见上方数据集链接。仓库提供数据和评分定义，未包含可执行评测脚本。
 

@@ -78,7 +78,7 @@ Every dataset provides a test split in UTF-8 JSONL, with one sample per line.
 | `<dataset>/data/test.jsonl` | Test samples and reference annotations |
 | `design-fto-bench/asset/` | 80 query images (PNG) |
 | `patent-drafting-bench/asset/` | 60 technical disclosures (DOCX) |
-| `oar-bench/assets/` | 40 Office Actions (PDF) |
+| `oar-bench/asset/` | 40 Office Actions (PDF) |
 
 Follow the dataset links above for task instructions, schemas, and loading examples. The repository provides data and scoring definitions; it does not include executable evaluation scripts.
 
