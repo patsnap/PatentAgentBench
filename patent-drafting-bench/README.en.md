@@ -85,9 +85,9 @@ The scoring instructions specify evidence requirements and deduction attribution
 
 General and case-specific weights are positive integers and sum to **100 per case**. Case-specific weights total at most 10 points. Their original weights are retained when they total 10 or fewer, and scaled proportionally to a total of 10 otherwise. The remaining points are allocated to general criteria based on expert weights. Use the weights provided in each case's JSON.
 
-The six gate criteria are scored independently and trigger as follows:
+The seven gate criteria are scored independently and trigger as follows:
 
-- Criterion 1 (subject-matter eligibility), 3 (claim form), 19 (embodiments), or 26 (technical fidelity) scores **0**.
+- Criterion 1 (subject-matter eligibility), 3 (claim form), 4 (multi-angle claim coverage), 19 (embodiments), or 26 (technical fidelity) scores **0**.
 - Criterion 12 (formal completeness of the specification) or 25 (ideological language) scores **anything other than 1**.
 
 **If any gate triggers, the final score is 0. Otherwise, the final score equals the base score. A final score ≥ 80 passes.**

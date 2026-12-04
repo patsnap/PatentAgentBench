@@ -56,14 +56,14 @@ Claim Charting, FTO Search, Novelty Search, Patent Drafting, and Patent Invalidi
 
 | Dataset | Scoring approach | Rubric count |
 | --- | --- | ---: |
-| Patent Drafting | Weighted rubric scoring | 977 criterion entries across cases |
+| Patent Drafting | Weighted rubric scoring | 1637 criterion entries across cases |
 | Office Action Response | 19 shared Judge-scored criteria × 3 score levels | 57 shared score-level descriptions |
 
 ### Rubric breakdown
 
 | Dataset | Common | Case-specific | Total | Counting unit |
 | --- | ---: | ---: | ---: | --- |
-| Patent Drafting | 900 | 77 | 977 | Criterion entries across cases |
+| Patent Drafting | 1560 | 77 | 1637 | Criterion entries across cases |
 | Office Action Response | 57 | 0 | 57 | Shared score-level descriptions |
 
 Patent Drafting counts include common criteria repeated across cases. OAR's 57 rubrics comprise 19 common criteria with three score-level descriptions each (0, 0.5, and 1), reused across all 40 cases without multiplying the count by the number of cases. These counts use different units and are not summed. This OAR release has no automatic or case-specific criteria. See each dataset's documentation for weights and applicability rules.
