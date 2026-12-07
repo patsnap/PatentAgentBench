@@ -28,8 +28,6 @@ dataset_info:
     dtype: string
   - name: apdt
     dtype: int64
-  - name: ipc
-    sequence: string
   - name: ipc_main
     dtype: string
   - name: lang
@@ -83,11 +81,10 @@ print(test[0]["tech_solution"], test[0]["pn_x"])
 | --- | --- | --- |
 | `tech_solution` | string | Technical solution text used as the retrieval input |
 | `apdt` | int64 | Application date, `YYYYMMDD` |
-| `ipc` | list[string] | IPC codes |
 | `ipc_main` | string | Main IPC section |
 | `lang` | string | Query language, `CN` or `EN` |
 | `jurisdiction` | string | Query patent jurisdiction |
-| `type` | string | Example type, `family` in this split |
+| `type` | string | Example type, `family_x` in this split |
 | `pn_x` | list[string] | X type references cited for the query patent |
 | `pn_x_family` | object | Family ID to publication-number list for `pn_x` references |
 | `pn_family_x` | list[string] | X type references cited for query family members |

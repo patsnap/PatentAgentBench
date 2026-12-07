@@ -34,11 +34,10 @@ print(test[0]["tech_solution"], test[0]["pn_x"])
 | --- | --- | --- |
 | `tech_solution` | string | 评测检索时输入的技术方案文本 |
 | `apdt` | int64 | 申请日，格式为 `YYYYMMDD` |
-| `ipc` | list[string] | IPC 分类号 |
 | `ipc_main` | string | 主要 IPC 部类 |
 | `lang` | string | 查询语言，`CN` 或 `EN` |
 | `jurisdiction` | string | 查询专利的司法辖区 |
-| `type` | string | 样本类型；本测试集为 `family` |
+| `type` | string | 样本类型；本测试集为 `family_x` |
 | `pn_x` | list[string] | 查询专利的 X 类引证文献公开号 |
 | `pn_x_family` | object | 以同族 ID 为键、该同族公开号列表为值，记录 `pn_x` 对应文献的同族 |
 | `pn_family_x` | list[string] | 查询专利同族成员的 X 类引证文献公开号 |
