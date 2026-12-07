@@ -2,6 +2,8 @@
 
 [English](README.md) | 中文
 
+官方网站：[PatentBench](https://www.patentbench.ai/)
+
 Patsnap Design FTO Bench 是用于**外观设计专利自由实施（FTO）图像检索**的数据集。每条样本包含一张查询图片和一组标注的目标专利公开号。`test` 测试集在 [`data/test.jsonl`](data/test.jsonl) 中包含 80 条 JSONL 记录。80 张 PNG 图片存放在 [`asset/`](asset/) 下，由 `query_img_path` 字段引用。
 
 ## 数据集概览

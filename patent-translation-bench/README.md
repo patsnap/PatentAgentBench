@@ -2,6 +2,8 @@
 
 **English** | [中文](./README.zh.md)
 
+Official website: [PatentBench](https://www.patentbench.ai/)
+
 A benchmark for evaluating **patent machine translation systems**, covering both Chinese-to-English (CN→EN) and English-to-Chinese (EN→CN) directions. It assesses translation quality across six dimensions: translation accuracy, terminology accuracy, terminology consistency, patent writing conventions, hallucination, and omission.
 
 The dataset contains a text volume roughly equivalent to **80 average-length patent documents**, organized into **881 evaluation items**. The document equivalence describes text volume, not the number of distinct patents.

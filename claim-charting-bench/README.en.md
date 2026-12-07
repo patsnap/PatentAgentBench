@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md)
 
+Official website: [PatentBench](https://www.patentbench.ai/)
+
 Claim Charting Bench evaluates whether a model can break a target patent claim into technical features, align each feature with comparison evidence, judge whether the evidence discloses it, and identify word-level evidence. These tasks support novelty search, freedom-to-operate (FTO) review, and invalidity analysis. The dataset does not provide a complete legal conclusion.
 
 ## Data and scope

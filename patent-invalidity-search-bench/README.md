@@ -7,6 +7,8 @@
 
 **简体中文** · [English](./README_EN.md)
 
+官方网站：[PatentBench](https://www.patentbench.ai/)
+
 [下载公开数据集](./data/test.jsonl)
 
 </div>

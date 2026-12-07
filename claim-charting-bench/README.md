@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md)
 
+官方网站：[PatentBench](https://www.patentbench.ai/)
+
 Claim Charting Bench 用于评测模型将目标专利权利要求拆解为技术特征，并与对比证据逐项对齐、判断公开性和定位词级证据的能力。这些能力可用于专利查新、自由实施（FTO）研判、无效分析等场景；本数据集本身不提供完整的法律结论。
 
 ## 数据文件与范围

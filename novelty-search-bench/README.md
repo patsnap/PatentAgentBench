@@ -55,6 +55,8 @@ dataset_info:
 
 [简体中文](README.zh.md) | **English**
 
+Official website: [PatentBench](https://www.patentbench.ai/)
+
 This dataset contains 80 patent novelty search examples. Each example includes the technical solution text used as the retrieval input and publication numbers for examiner cited X type prior art. The examples include references cited for the underlying patent and for members of its patent family.
 
 ## Dataset overview

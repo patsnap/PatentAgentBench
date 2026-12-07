@@ -8,6 +8,8 @@ patents curated from real litigation scenarios as the ground truth.
 
 [简体中文](./README.md) · **English**
 
+Official website: [PatentBench](https://www.patentbench.ai/)
+
 [Download the public dataset](./data/test.jsonl)
 
 </div>
