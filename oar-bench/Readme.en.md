@@ -2,6 +2,8 @@
 
 [中文](Readme.md) | English
 
+**[Visit PatentBench for the OAR leaderboard and more patent benchmarks](https://www.patentbench.ai/)**
+
 This benchmark evaluates Office Action Response (OAR) drafting. The open-source package contains the 40 product dataset records marked `is_public = 1`. The cases cover China (CN, 13), Europe (EP, 13), and the United States (US, 14). Each case includes one Office Action (OA) PDF. The 40 PDFs total 229 pages.
 
 ## Package Contents

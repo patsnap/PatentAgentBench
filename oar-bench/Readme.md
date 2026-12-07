@@ -2,6 +2,8 @@
 
 中文 | [英文版](Readme.en.md)
 
+**[访问 PatentBench 官网，查看 OAR 排行榜和更多专利评测](https://www.patentbench.ai/)**
+
 本数据集用于专利审查意见答复（Office Action Response，OAR）任务。开源包包含产品数据中标记为 `is_public = 1` 的 40 条案例。其中中国（CN）13 条、欧洲（EP）13 条、美国（US）14 条。每条案例提供一份审查意见通知书（OA）PDF，40 份 PDF 共 229 页。
 
 ## 文件结构
