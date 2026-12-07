@@ -2,6 +2,8 @@
 
 [中文](README.md) | English
 
+Website: [PatentBench](https://www.patentbench.ai/)
+
 patent-drafting-bench evaluates the patent drafting capabilities of large language models and AI agents through **60 test tasks**. Each task requires drafting claims, a specification, and necessary drawings from a technical disclosure, following the specified jurisdiction and output language. The final deliverable is a Word (`.docx`) document.
 
 The benchmark evaluates whether a model can turn a disclosed technical solution into a complete, well-supported patent application. It covers claim completeness, clarity, scope, and dependent-claim structure; support and sufficiency of disclosure in the specification; and fabrication of technical content. Tasks include general and case-specific rubrics for item-level human review or LLM-as-a-judge evaluation.
@@ -81,19 +83,8 @@ Each criterion includes decision conditions, discrete score levels, and a positi
 
 The scoring instructions specify evidence requirements and deduction attribution. The same defect is not penalized more than once.
 
-## Weights and gates
+## Legal citation text
 
-General and case-specific weights are positive integers and sum to **100 per case**. Case-specific weights total at most 10 points. Their original weights are retained when they total 10 or fewer, and scaled proportionally to a total of 10 otherwise. The remaining points are allocated to general criteria based on expert weights. Use the weights provided in each case's JSON.
+Legal provision names, numbers, quoted text and explanations remain in the rubrics. URLs are stored in each case's top-level `legal_sources`, associated with criteria through `rubric_names`.
 
-The seven gate criteria are scored independently and trigger as follows:
-
-- Criterion 1 (subject-matter eligibility), 3 (claim form), 4 (multi-angle claim coverage), 19 (embodiments), or 26 (technical fidelity) scores **0**.
-- Criterion 12 (formal completeness of the specification) or 25 (ideological language) scores **anything other than 1**.
-
-**If any gate triggers, the final score is 0. Otherwise, the final score equals the base score. A final score ≥ 80 passes.**
-
-| Case-specific weight total | General weight total | Cases |
-| ---: | ---: | ---: |
-| 0 | 100 | 16 |
-| 6 | 94 | 5 |
-| 10 | 90 | 39 |
+This update adds 11 general criteria from the formal 26-item document and upgrades the embodiment criterion to assess completeness using 1/0.5/0 levels. Case-specific names, weights, levels and substantive instructions are unchanged; source metadata is relocated and shared gate instructions are aligned. All general and case-specific weights sum to exactly 100 per case and are positive integers. Case-specific weights are retained; each of the three gates has weight 1. The remaining general weights follow the agreed priorities within the remaining budget. The per-case JSON specifies the weights; the evaluator does not reassign them. Any non-full score on subject-matter eligibility, specification completeness, or technical fidelity triggers a single 80-point deduction from the base score, floored at zero. The final pass threshold is 80. Use `drafting_eval_in_public` for evaluation.
