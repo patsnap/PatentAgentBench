@@ -13,7 +13,7 @@ Patsnap Design FTO Bench 是用于**外观设计专利自由实施（FTO）图�
 | 测试样本 | 80 条 |
 | 法域 | CN：40 条；EU：40 条 |
 | 查询图片 | `asset/` 下的 80 张 PNG |
-| 目标专利号 | 80 条样本共 98 个条目 |
+| 目标专利号 | 80 条样本共 95 个条目 |
 | 图片类型 | Invalidation Proceedings |
 | 许可证 | CC BY-NC 4.0 |
 

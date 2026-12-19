@@ -13,7 +13,7 @@ Patsnap Design FTO Bench is a dataset for **design patent Freedom-To-Operate (FT
 | Test examples | 80 |
 | Jurisdictions | CN: 40; EU: 40 |
 | Query images | 80 PNGs under `asset/` |
-| Target patent numbers | 98 entries across 80 examples |
+| Target patent numbers | 95 entries across 80 examples |
 | Picture type | Invalidation Proceedings |
 | License | CC BY-NC 4.0 |
 
