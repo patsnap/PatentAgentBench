@@ -13,8 +13,8 @@ Patsnap Design FTO Bench is a dataset for **design patent Freedom-To-Operate (FT
 | Test examples | 80 |
 | Jurisdictions | CN: 40; EU: 40 |
 | Query images | 80 PNGs under `asset/` |
-| Target patent numbers | 95 entries across 80 examples |
-| Picture type | Invalidation Proceedings |
+| Target patent numbers | 91 entries across 80 examples |
+| Picture type | Photo to photo (36), photo to line drawing (26), line drawing to photo (18) |
 | License | CC BY-NC 4.0 |
 
 ## Quick Start
@@ -40,7 +40,7 @@ The same dataset is available on [Hugging Face](https://huggingface.co/datasets/
 |-------|------|-------------|
 | `query_img_path` | string | Query PNG path relative to `asset/` |
 | `target_pns` | list[string] | Annotated target patent publication numbers |
-| `picture_type` | string | Picture type recorded for the example |
+| `picture_type` | string | Query and target image types. The labels are `实物召回实物` (photo to photo), `实物召回线条` (photo to line drawing), and `线条召回实物` (line drawing to photo). |
 | `loc` | string | First-level Locarno classification |
 | `sub_loc` | string | More specific Locarno classification |
 | `jurisdiction` | list[string] | Jurisdiction codes (`["CN"]` or `["EU"]`) |

@@ -13,8 +13,8 @@ Patsnap Design FTO Bench 是用于**外观设计专利自由实施（FTO）图�
 | 测试样本 | 80 条 |
 | 法域 | CN：40 条；EU：40 条 |
 | 查询图片 | `asset/` 下的 80 张 PNG |
-| 目标专利号 | 80 条样本共 95 个条目 |
-| 图片类型 | Invalidation Proceedings |
+| 目标专利号 | 80 条样本共 91 个条目 |
+| 图片类型 | 实物召回实物（36 条）、实物召回线条（26 条）、线条召回实物（18 条） |
 | 许可证 | CC BY-NC 4.0 |
 
 ## 快速开始
@@ -42,7 +42,7 @@ print(len(samples), image_path, sample["target_pns"])
 |------|------|------|
 | `query_img_path` | 字符串 | 相对于 `asset/` 的查询图片 PNG 路径 |
 | `target_pns` | 字符串列表 | 标注的目标专利公开号 |
-| `picture_type` | 字符串 | 样本记录的图片类型 |
+| `picture_type` | 字符串 | 查询图与目标图的类型组合 |
 | `loc` | 字符串 | 洛迦诺分类的一级分类 |
 | `sub_loc` | 字符串 | 更具体的洛迦诺分类 |
 | `jurisdiction` | 字符串列表 | 法域代码（`["CN"]` 或 `["EU"]`） |
