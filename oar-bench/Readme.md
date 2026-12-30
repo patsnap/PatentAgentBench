@@ -1,50 +1,51 @@
 # OAR 审查意见答复基准数据集
 
-中文 | [英文版](Readme.en.md)
+中文 | [English](Readme.en.md) · [PatentBench 排行榜](https://www.patentbench.ai/)
 
-**[访问 PatentBench 官网，查看 OAR 排行榜和更多专利评测](https://www.patentbench.ai/)**
+本数据集评测专利审查意见答复（OAR）的起草质量。测试集含中国 13 案、欧洲 13 案、美国 14 案。每案提供一份脱敏审查意见通知书（OA），共 40 份 PDF、229 页。
 
-本数据集用于专利审查意见答复（Office Action Response，OAR）任务。开源包包含产品数据中标记为 `is_public = 1` 的 40 条案例。其中中国（CN）13 条、欧洲（EP）13 条、美国（US）14 条。每条案例提供一份审查意见通知书（OA）PDF，40 份 PDF 共 229 页。
+## 本次更新
 
-## 文件结构
+本次更新沿用原有 40 个案件，**对全部 OA 附件进行脱敏，将答复格式由 Markdown 改为 DOCX。并结合专家经验，将通用评分指标从 19 项调整为 21 项**，同步优化了部分评分边界。案件编号、记录顺序、法域分布、附件相对路径和 PDF 总页数均保持不变。
+**升级时请同时更新数据文件和 OA 附件。** 新旧版本的附件路径相同，仅替换数据文件会继续读到旧版文件。
 
-```text
-oar-bench/
-├── Readme.md
-├── Readme.en.md
-├── asset/
-│   └── OAR-<原案例编号>/
-│       └── oa.pdf
-└── data/
-    └── test.jsonl
-```
+## 使用方法
 
-[`data/test.jsonl`](data/test.jsonl) 使用 UTF-8 编码，每行是一个完整的 JSON 对象，共 40 行。每条案例的模型输入由 `task_instruction` 和 `input_files` 中列出的 OA PDF 组成。CN 案例要求中文答复，EP 和 US 案例要求英文答复，均输出 Markdown 正文。
+1. 读取 [`data/test.jsonl`](data/test.jsonl)（UTF-8 JSON Lines，每行一案）。将 `input_files` 解码为数组，按数据包根目录定位附件。例如记录 `id = 3` 的附件是 [`asset/OAR-13/oa.pdf`](asset/OAR-13/oa.pdf)。
+2. 只向答题模型提供英文任务指令 `task_instruction` 和该案的 PDF。将 PDF 挂载或复制到 `/app/input/oa.pdf`，并确保 `/app/output/` 可写。中国案件用中文答复，欧洲和美国案件用英文答复。完整答复（含拟议修改，如有）保存为 `/app/output/answer.docx`。
+3. 将评分标准与模型输入隔离。评审时读取 `general_rubrics`，通过规则见下文。
 
 ## 数据字段
 
 | 字段 | 类型 | 含义 |
 |---|---|---|
-| `id` | 整数 | 产品导出的案例编号 |
-| `apno` | 字符串 | 专利申请号 |
+| `id` | 整数 | 数据记录编号，与附件目录编号可能不同 |
+| `apno` | 字符串 | 随机匿名编号，格式为 `OA-` 加 10 位十六进制字符。真实申请号已移除 |
 | `country` | 字符串 | 法域，取值为 `CN`、`EP` 或 `US` |
 | `q_mrdt` | 字符串 | 审查意见日期，格式为 `YYYYMMDD` |
-| `ipc` | 字符串 | IPC 部，取值为 `A` 至 `H` |
-| `task_instruction` | 字符串 | 给模型的任务指令及输出要求 |
-| `input_files` | JSON 编码的字符串 | 解码为相对于数据包根目录的文件路径数组，每条包含一个 OA PDF 路径 |
+| `ipc` | 字符串 | IPC 部，取值为 A 至 H |
+| `task_instruction` | 字符串 | 任务指令及输出要求 |
+| `input_files` | JSON 编码的字符串 | 仅含一条 OA PDF 相对路径的数组 |
 | `layer_weights` | JSON 编码的字符串 | 解码为 `{"common": 1.0}` |
-| `general_rubrics` | JSON 编码的字符串 | 解码为 19 项英文通用评分指标的数组 |
-| `is_public` | 整数 | 公开标记，开源包内均为 `1` |
+| `general_rubrics` | JSON 编码的字符串 | 21 项英文通用评分标准 |
+| `is_public` | 整数 | 公开标记，均为 1 |
 
-附件目录使用原案例编号。请以 `input_files` 为准定位附件。例如，产品记录 `id = 3` 对应的文件是 [`asset/OAR-13/oa.pdf`](asset/OAR-13/oa.pdf)。
+## 脱敏与评审
 
-## 评分标准
+申请号、申请人等身份信息已在扫描图上遮挡。部分正文中重复的题名和关联案号也有遮挡。
 
-40 条案例共用 19 项通用评分指标，由评审模型按 `levels` 中的描述给出 0、0.5 或 1 分。各指标的 `kind` 均为 `subjective`，`layer` 均为 `common`。
+公开包附件仅含 OA，没有另附其他文件。
 
-| `weight_group` | 含义 | 指标 |
-|---|---|---|
-| `foundation` | 基础质量 | G1、G2、G7、G8、G9、G10、G11 |
-| `amendment` | 修改质量 | G3、G4、G5 |
-| `argument` | 实质论证 | G6.1.1–G6.1.4、G6.2–G6.6 |
+## 评分规则
 
+解码 `general_rubrics` 后可得到 21 项通用评分指标。每项均以 `rubrics_id`（指标编号）开头，`name` 为指标名称，`layer` 均为 `common`。`levels` 列出 1、0.5 和 0 三个档位的评分标准，`evaluation_object` 说明评价维度。
+
+`weight_group` 表示指标所属的评分组。`argument_type` 表示实质论证组（G6 系列）中的争点类型，其他组的该字段为 `null`。
+
+| 组别 | 预算 | 指标 |
+|---|---:|---|
+| 基础质量 | 25% | G1、G2、G7–G11 |
+| 修改质量 | 20% | G3–G5 |
+| 实质论证 | 55% | G6.1.1–G6.1.6、G6.2–G6.6 |
+
+不适用项释放权重，空组的预算按其余适用组原比例分配。实质论证先按适用争点类型分配，再按类型内适用指标分配。完整总分达到 80 分且 11 项门禁均未得 0 分时通过。门禁项为 G1、G8、G10、G11、G6.1.3、G6.1.4、G6.1.6、G6.3、G6.4、G6.5、G6.6。不适用项不触发门禁。
